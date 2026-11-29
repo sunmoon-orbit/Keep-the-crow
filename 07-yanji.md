@@ -506,3 +506,21 @@ Agent 页面可直接使用：
 
 软键盘打开时暂时隐藏 MiniPlayer 栏，让输入框和候选区获得完整空间，但单例 `Audio` 继续播放。键盘收起后播放器恢复，歌曲、进度和队列不重置。
 
+## OpenAI 的 `max_tokens`：别按模型名猜，按报错学（1128）
+
+OpenAI 新一代模型（GPT-5 系列等）不收 `max_tokens`，要换成 `max_completion_tokens`，也常常不收 `temperature`，带了直接 400：
+
+> Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.
+
+最初的写法是靠模型名判断（只认 `o1`、`o3` 这一类推理模型）。结果换成 GPT-5.1 就炸，别人家的软件却能用，因为他们早就改了。**再按名字补一条规则只能救这一次，下一代模型出来又会炸一次。**
+
+改成「按报错学」：
+
+1. 先按名字猜一个默认（`o` 系列、`gpt-5` 开头，允许带 `openai/` 之类前缀）。
+2. 请求收到 400，而且**错误正文同时点名了 `max_tokens` 和 `max_completion_tokens`**：把参数换过来、顺手删掉 `temperature`，**重试一次**，并把这个模型名记进本地（localStorage），下次直接发对的。
+3. 错误正文点名 `temperature` 不支持：删掉它重试一次。
+4. 其他 400 一律原样抛出，不要自动重试：笼统的 400（内容审查、`bad_response_status_code`）猜着重发会变成一条消息背后好几个请求，还会被 429 盖掉真正的首个错误。
+
+重试条件必须是「错误正文明确点名了某个字段」，这是这套自适应不变成乱撞的前提。
+
+另一个小坑：本地 `npm run build` 会改动仓库里的构建产物，如果 CI 也会自己构建并提交，推送前要把本地产物还原（`git checkout -- 构建目录`，再清掉新增文件），否则 `git pull --rebase` 会被未提交改动挡住。
