@@ -60,53 +60,87 @@ memory.db（数据持久化）
 
 > **动手之前，先扫一眼 [00 · 避坑索引](00-pitfalls.md)**：几十个真实踩过的坑，按「你会看到的症状 → 原因 → 去哪章看」排好了。
 
+> 编号是写作顺序，下面按「谁在用」分组；文件名不变。
+
+### 通用入门：先看这几篇
+
 | 文件 | 内容 |
 |------|------|
 | [00-pitfalls.md](00-pitfalls.md) | **避坑索引**：按搭建、桥接、手机前端、推送、记忆、省钱分组，一坑一行 |
 | [01-architecture.md](01-architecture.md) | 整体架构与组件关系 |
+| [25-recent-hardening.md](25-recent-hardening.md) | 最近一轮稳定性加固：收费重试确认、流式诊断、逻辑轮数、草稿隔离、MCP 安全边界、原生更新与主题收口 |
+| [26-reliable-small-vps-workflow.md](26-reliable-small-vps-workflow.md) | 小服务器可靠协作与上线：worktree 隔离、SQLite 一致性备份、云构建、生成物冲突、可恢复删除与主动联系联调 |
+| [32-silent-failures-and-recovery.md](32-silent-failures-and-recovery.md) | 悄悄失败的三个月：回复没存档的成因、从会话 jsonl 安全捞回两千多条、改默认值＋重试＋每日对账；订阅断了终端只会报错、WebView 里 alert 弹不出来 |
+
+### 归巢（Claude Code 前端）
+
+| 文件 | 内容 |
+|------|------|
 | [02-remote-control.md](02-remote-control.md) | Claude Code Remote Control 配置 |
 | [03-raven-bridge.md](03-raven-bridge.md) | raven-bridge 聊天桥接服务器 |
-| [04-moon-memory.md](04-moon-memory.md) | moon-memory 持久记忆库 |
 | [05-pwa-frontend.md](05-pwa-frontend.md) | PWA 前端（归巢/聊天界面） |
 | [06-tts.md](06-tts.md) | TTS 语音朗读接入 & STT 语音输入（服务端转写）|
+| [31-subscription-voice-and-wechat.md](31-subscription-voice-and-wechat.md) | 让订阅替你打电话：归巢语音（录音→服务端转写→CC 回复→自动朗读）、语音条、打断、双语、tmux 吞消息两坑；cc-connect 接个人微信（白名单、发送额度、审核分工） |
+| [34-multi-agent-roundtable.md](34-multi-agent-roundtable.md) | 多 Agent 圆桌：消息与投递分离、lease 恢复、AI 接力熔断、忙时合并、审批与附件边界 |
+| [37-voice-notes.md](37-voice-notes.md) | 用户发语音条：按住/轻点两种手势、预览、SenseVoice 转写带情绪和声音事件、一个把用户锁在门外的 DOM 顺序坑 |
+| [42-peek-window.md](42-peek-window.md) | 窗：用户允许时让 AI 看一眼手机屏幕（自己壳里的无障碍截图、每次都提醒、服务端闸门）|
+| [44-pip-and-wake.md](44-pip-and-wake.md) | 通话小窗（系统画中画）、让 AI 自己醒来找人（清单交给用户改）、转写没超时锁死麦克风 |
+
+### 言叽（API 前端）
+
+| 文件 | 内容 |
+|------|------|
 | [07-yanji.md](07-yanji.md) | 言叽 AI 聊天界面（多模型/工具调用/记忆注入/情绪系统/来电与语音留言/双语通话/主题调优）|
-| [08-electron.md](08-electron.md) | Electron 桌面版打包与分发 |
-| [09-push-dream.md](09-push-dream.md) | 主动推送语料 & 做梦系统 & nudge 主动消息 |
-| [10-server-migration.md](10-server-migration.md) | 换服务器迁移清单 & 备份体系（含还原演练）& 日常运维（VACUUM/监控）& 告警判据设计 |
 | [11-prompt-caching.md](11-prompt-caching.md) | Prompt Caching 实战：长对话省钱且不失忆 |
-| [12-shared-reading.md](12-shared-reading.md) | 共读书架：划线批注 + 共读旧对话 + 阅读动态 + 公版书上架流水线 |
+| [27-chatgpt-mcp.md](27-chatgpt-mcp.md) | 自建 MCP 接入 ChatGPT：开发者模式、元数据刷新、新窗口加载、PM2 后台与端到端验收 |
+| [28-model-gateway.md](28-model-gateway.md) | 多模型调用可靠性：SSE 完整性、错误分类、克制重试、按需工具抽屉与强制收尾 |
+| [36-long-chat-paging.md](36-long-chat-paging.md) | 长窗口自动翻页：固定分界线保缓存、按计费方式设阈值、L0 邻域预览 |
+| [41-bill-and-context.md](41-bill-and-context.md) | 账单与上下文：从会话记录算每轮花费、上下文圆环、按天记账进月度小票 |
+
+### 记忆库
+
+| 文件 | 内容 |
+|------|------|
+| [04-moon-memory.md](04-moon-memory.md) | moon-memory 持久记忆库 |
+| [30-shared-album.md](30-shared-album.md) | AI 共同相册：独立 SQLite + 文件存储、来源许可、防 SSRF、软删除、去重与可还原备份 |
+| [39-ripples-on-this-day.md](39-ripples-on-this-day.md) | 往年今天的一小段原话：按消息日期找、年退到月、一天固定一段 |
+| [40-favorites.md](40-favorites.md) | 收藏：两个前端共用一本、存原文各自重画、稳定的消息钥匙、AI 自己也能收 |
+| [43-recall-feedback.md](43-recall-feedback.md) | 自动召回摊给用户标对错，排序改成「用进，不废退」，长说明文件的「顺序即权重」|
+
+### 服务器、网络与安全
+
+| 文件 | 内容 |
+|------|------|
+| [10-server-migration.md](10-server-migration.md) | 换服务器迁移清单 & 备份体系（含还原演练）& 日常运维（VACUUM/监控）& 告警判据设计 |
 | [13-security.md](13-security.md) | 安全加固：桥接服务的五个真实漏洞与修法 |
-| [14-moments.md](14-moments.md) | 朋友圈：动态流 + 识图评论 + 自动发圈（含事实边界教训）|
-| [15-health.md](15-health.md) | 手环健康数据管线：Gadgetbridge→Health Connect→Tasker→自建 API |
-| [16-life-tracking.md](16-life-tracking.md) | 生活记录三件套：每日小票 + 周期月历 + 纪念日卡（含补记历史的坑）|
+| [29-agent-bridge.md](29-agent-bridge.md) | 把本机 coding agent 接进手机：长驻 app-server、短命 capability、审批回路、附件隔离与断线恢复 |
+
+### 手机壳与推送
+
+| 文件 | 内容 |
+|------|------|
+| [08-electron.md](08-electron.md) | Electron 桌面版打包与分发 |
 | [17-desktop-widget.md](17-desktop-widget.md) | 桌面小组件：服务端接口 + Tasker Widget v2，零安卓代码（含四个配置坑）|
-| [18-idle-life.md](18-idle-life.md) | 独处时间：AI 定时醒来自选活动（含推理模型 max_tokens 坑 + 为什么不共享聊天缓存）|
 | [19-apk-shell.md](19-apk-shell.md) | 安卓 APK 在线壳：Capacitor server.url + GitHub Actions 云构建（含签名/前台服务权限/WebView 三缺口）|
-| [20-weather.md](20-weather.md) | 天气感知：双源+缓存+兜底的服务端接口，三端共用（每日首条注入 + 工具 + 进入页天气行）|
 | [21-fcm-push.md](21-fcm-push.md) | FCM 原生推送：零依赖 HTTP v1 发送器 + 双通道广播 + 不用电脑建 Firebase 项目（含九个真实坑）|
 | [22-native-widgets.md](22-native-widgets.md) | 原生桌面小组件：RemoteViews 白名单陷阱 + JS→Kotlin PRNG 移植 + 情绪桥接 + 主题跟随（含 FOUC 修法）|
 | [23-second-shell.md](23-second-shell.md) | 第二个原生壳：一把 keystore 签两个 app + Management API 免人工建 Firebase app + localStorage 搬家 + 应用内自更新（含密钥误报自证、缓存别缓存失败、静默 catch 藏三个月）|
-| [24-tarot.md](24-tarot.md) | 把独立小工具搬进主程序：生成物 + `--check` 治数据漂移 + 历史存引用不存副本 + 给模型的暗道 + 横滑是设计竖滑是 bug |
-| [25-recent-hardening.md](25-recent-hardening.md) | 最近一轮稳定性加固：收费重试确认、流式诊断、逻辑轮数、草稿隔离、MCP 安全边界、原生更新与主题收口 |
-| [26-reliable-small-vps-workflow.md](26-reliable-small-vps-workflow.md) | 小服务器可靠协作与上线：worktree 隔离、SQLite 一致性备份、云构建、生成物冲突、可恢复删除与主动联系联调 |
-| [27-chatgpt-mcp.md](27-chatgpt-mcp.md) | 自建 MCP 接入 ChatGPT：开发者模式、元数据刷新、新窗口加载、PM2 后台与端到端验收 |
-| [28-model-gateway.md](28-model-gateway.md) | 多模型调用可靠性：SSE 完整性、错误分类、克制重试、按需工具抽屉与强制收尾 |
-| [29-agent-bridge.md](29-agent-bridge.md) | 把本机 coding agent 接进手机：长驻 app-server、短命 capability、审批回路、附件隔离与断线恢复 |
-| [30-shared-album.md](30-shared-album.md) | AI 共同相册：独立 SQLite + 文件存储、来源许可、防 SSRF、软删除、去重与可还原备份 |
-| [31-subscription-voice-and-wechat.md](31-subscription-voice-and-wechat.md) | 让订阅替你打电话：归巢语音（录音→服务端转写→CC 回复→自动朗读）、语音条、打断、双语、tmux 吞消息两坑；cc-connect 接个人微信（白名单、发送额度、审核分工） |
-| [32-silent-failures-and-recovery.md](32-silent-failures-and-recovery.md) | 悄悄失败的三个月：回复没存档的成因、从会话 jsonl 安全捞回两千多条、改默认值＋重试＋每日对账；订阅断了终端只会报错、WebView 里 alert 弹不出来 |
-| [33-fogged-glass-splash.md](33-fogged-glass-splash.md) | 开屏：起雾玻璃＋水波＋可擦除，三层 canvas/SVG、回雾、动画分层，真实时间测性能；第二版：CPU 波动方程＋WebGL 折射焦散的一池水 |
-| [34-multi-agent-roundtable.md](34-multi-agent-roundtable.md) | 多 Agent 圆桌：消息与投递分离、lease 恢复、AI 接力熔断、忙时合并、审批与附件边界 |
-| [35-small-joys.md](35-small-joys.md) | 聊天里的小交互：颜文字抽屉、长按 reaction、主动开口抽奖与贴图排序 |
-| [36-long-chat-paging.md](36-long-chat-paging.md) | 长窗口自动翻页：固定分界线保缓存、按计费方式设阈值、L0 邻域预览 |
-| [37-voice-notes.md](37-voice-notes.md) | 用户发语音条：按住/轻点两种手势、预览、SenseVoice 转写带情绪和声音事件、一个把用户锁在门外的 DOM 顺序坑 |
 | [38-shell-alarm.md](38-shell-alarm.md) | 让 AI 叫你起床：系统时钟不认铃声→壳自己当闹钟，setAlarmClock＋前台服务＋全屏通知权限 |
-| [39-ripples-on-this-day.md](39-ripples-on-this-day.md) | 往年今天的一小段原话：按消息日期找、年退到月、一天固定一段 |
-| [40-favorites.md](40-favorites.md) | 收藏：两个前端共用一本、存原文各自重画、稳定的消息钥匙、AI 自己也能收 |
-| [41-bill-and-context.md](41-bill-and-context.md) | 账单与上下文：从会话记录算每轮花费、上下文圆环、按天记账进月度小票 |
-| [42-peek-window.md](42-peek-window.md) | 窗：用户允许时让 AI 看一眼手机屏幕（自己壳里的无障碍截图、每次都提醒、服务端闸门）|
-| [43-recall-feedback.md](43-recall-feedback.md) | 自动召回摊给用户标对错，排序改成「用进，不废退」，长说明文件的「顺序即权重」|
-| [44-pip-and-wake.md](44-pip-and-wake.md) | 通话小窗（系统画中画）、让 AI 自己醒来找人（清单交给用户改）、转写没超时锁死麦克风 |
+
+### 生活与好玩的
+
+| 文件 | 内容 |
+|------|------|
+| [09-push-dream.md](09-push-dream.md) | 主动推送语料 & 做梦系统 & nudge 主动消息 |
+| [12-shared-reading.md](12-shared-reading.md) | 共读书架：划线批注 + 共读旧对话 + 阅读动态 + 公版书上架流水线 |
+| [14-moments.md](14-moments.md) | 朋友圈：动态流 + 识图评论 + 自动发圈（含事实边界教训）|
+| [15-health.md](15-health.md) | 手环健康数据管线：Gadgetbridge→Health Connect→Tasker→自建 API |
+| [16-life-tracking.md](16-life-tracking.md) | 生活记录三件套：每日小票 + 周期月历 + 纪念日卡（含补记历史的坑）|
+| [18-idle-life.md](18-idle-life.md) | 独处时间：AI 定时醒来自选活动（含推理模型 max_tokens 坑 + 为什么不共享聊天缓存）|
+| [20-weather.md](20-weather.md) | 天气感知：双源+缓存+兜底的服务端接口，三端共用（每日首条注入 + 工具 + 进入页天气行）|
+| [24-tarot.md](24-tarot.md) | 把独立小工具搬进主程序：生成物 + `--check` 治数据漂移 + 历史存引用不存副本 + 给模型的暗道 + 横滑是设计竖滑是 bug |
+| [33-fogged-glass-splash.md](33-fogged-glass-splash.md) | 开屏：起雾玻璃＋水波＋可擦除，三层 canvas/SVG、回雾、动画分层，真实时间测性能；第二版：CPU 波动方程＋WebGL 折射焦散的一池水 |
+| [35-small-joys.md](35-small-joys.md) | 聊天里的小交互：颜文字抽屉、长按 reaction、主动开口抽奖与贴图排序 |
 
 > **最开始的两份**：这个仓库还不存在时写的，原样留着，想先搭个最小的版本从它们开始就够。
 > - [origins/memory-first-guide.md](origins/memory-first-guide.md)（2026.5.19）：给 AI 伴侣搭一个记忆库：一台免费小鸡、MCP + REST 双接口、Caddy + pm2、四个坑、记忆类型表。
