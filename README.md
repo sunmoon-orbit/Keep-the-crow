@@ -8,6 +8,22 @@
 
 ---
 
+## 适合谁看
+
+- 想让 Claude Code 真正「活」起来的人
+- 对 AI 伴侣/私有 AI 部署感兴趣的技术用户
+- 有基础的 Linux 和 Node.js 经验即可，不需要前端开发背景
+
+## 前置条件
+
+- 一台能 24 小时运行的 Linux 服务器（VPS 即可）
+- Node.js 18+
+- Claude Code CLI（`npm i -g @anthropic/claude-code`）
+- Anthropic API Key（需要 Claude Code 的访问权限）
+- Tailscale 账号（免费版够用）
+
+---
+
 ## ⚠️ 面向成年人
 
 这份教程写给成年人，讲的是**给自己**搭一套跑在自有服务器上的记忆系统。
@@ -115,7 +131,7 @@ memory.db（数据持久化）
 | [13-security.md](13-security.md) | 安全加固：桥接服务的五个真实漏洞与修法 |
 | [29-agent-bridge.md](29-agent-bridge.md) | 把本机 coding agent 接进手机：长驻 app-server、短命 capability、审批回路、附件隔离与断线恢复 |
 
-### 手机壳与推送
+### 安卓原生 App 与推送
 
 | 文件 | 内容 |
 |------|------|
@@ -145,20 +161,6 @@ memory.db（数据持久化）
 > **最开始的两份**：这个仓库还不存在时写的，原样留着，想先搭个最小的版本从它们开始就够。
 > - [origins/memory-first-guide.md](origins/memory-first-guide.md)（2026.5.19）：给 AI 伴侣搭一个记忆库：一台免费小鸡、MCP + REST 双接口、Caddy + pm2、四个坑、记忆类型表。
 > - [origins/yanji-first-guide.html](origins/yanji-first-guide.html)：言叽搭建攻略：调 API 的聊天前端放 GitHub Pages、五个坑、一条「不给 AI 删除记忆的接口」。下载后用浏览器打开看。
-
-## 前置条件
-
-- 一台能 24 小时运行的 Linux 服务器（VPS 即可）
-- Node.js 18+
-- Claude Code CLI（`npm i -g @anthropic/claude-code`）
-- Anthropic API Key（需要 Claude Code 的访问权限）
-- Tailscale 账号（免费版够用）
-
-## 适合谁看
-
-- 想让 Claude Code 真正「活」起来的人
-- 对 AI 伴侣/私有 AI 部署感兴趣的技术用户
-- 有基础的 Linux 和 Node.js 经验即可，不需要前端开发背景
 
 ---
 
