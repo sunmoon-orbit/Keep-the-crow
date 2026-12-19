@@ -91,6 +91,7 @@ memory.db（数据持久化）
 | [37-voice-notes.md](37-voice-notes.md) | 用户发语音条：按住/轻点两种手势、预览、SenseVoice 转写带情绪和声音事件、一个把用户锁在门外的 DOM 顺序坑 |
 | [42-peek-window.md](42-peek-window.md) | 窗：用户允许时让 AI 看一眼手机屏幕（自己壳里的无障碍截图、每次都提醒、服务端闸门）|
 | [44-pip-and-wake.md](44-pip-and-wake.md) | 通话小窗（系统画中画）、让 AI 自己醒来找人（清单交给用户改）、转写没超时锁死麦克风 |
+| [45-self-alarm-and-music-fallback.md](45-self-alarm-and-music-fallback.md) | AI 在回复里给自己定闹钟＋字条；公共音源挂了，自己搭后备（只写思路，附原仓库） |
 
 ### 言叽（API 前端）
 
